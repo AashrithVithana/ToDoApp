@@ -16,7 +16,7 @@ struct CheckboxView: View {
     @Binding var item: CheckboxItem
     
     var body: some View{
-        HStack{
+        HStack {
             Text(item.name)
             Spacer()
             Image(systemName: item.isChecked
@@ -43,18 +43,27 @@ struct ContentView: View {
         Button ("Add List") {
         }
         .offset(x: 150, y: 10)
-        NavigationView {
+        VStack(alignment: .leading) {
+            HStack {
+                Text("To Do List")
+                    .font(.largeTitle)
+                    .bold()
+                Spacer()
+                Button(action: {
+                    items.append(CheckboxItem(name: "New Task", isChecked: false))
+                }) {
+                    Image(systemName: "plus")
+                        .font(.title2)
+                }
+            }
+            .padding([.horizontal, .top])
             List {
-                ForEach($items, id: \.name) {
-                    $item in
+                ForEach($items, id: \.name) { $item in
                     CheckboxView(item: $item)
                 }
             }
-            .navigationTitle("To Do List")
-            
-            
         }
-            }
+    }
 }
 
 //struct CheckboxToggleStyle: ToggleStyle {
